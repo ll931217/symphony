@@ -1,0 +1,16 @@
+services:
+  symphony:
+    build: .
+    ports:
+      - "${SYMPHONY_PORT:-3000}:3000"
+    environment:
+      - LINEAR_API_KEY=${LINEAR_API_KEY}
+      - LINEAR_PROJECT_SLUG=${LINEAR_PROJECT_SLUG}
+      - SYMPHONY_PORT=3000
+    volumes:
+      - ./WORKFLOW.md:/app/WORKFLOW.md:ro
+      - symphony-workspaces:/tmp/symphony_workspaces
+    restart: unless-stopped
+
+volumes:
+  symphony-workspaces:
